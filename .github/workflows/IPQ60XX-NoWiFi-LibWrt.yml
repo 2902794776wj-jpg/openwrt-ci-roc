@@ -1,0 +1,31 @@
+name: IPQ60XX-NoWiFi-LibWrt
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  # schedule:
+  #   - cron: "0 18 * * *"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  Build:
+    uses: ./.github/workflows/Build-OpenWrt.yml
+    permissions:
+      contents: write
+      actions: write
+    with:
+      repo_url: https://github.com/laipeng668/openwrt-6.x.git
+      repo_branch: 25.12-nss
+      config_file: configs/IPQ60XX.NoWiFi.config
+      firmware_tag: IPQ60XX
+      kernel_file: kernel-6.12
+      artifact_prefix: IPQ60XX.NoWiFi
+      manifest_file: libwrt-qualcommax-ipq60xx.manifest
+      rename_qualcommax_to_nowifi: true
+      release_summary: >-
+        这是关闭无线的 6.12 内核 LibWrt 固件（京东云亚瑟/雅典娜/太乙），默认主题为 Aurora；
+        基于 LibWrt 25.12-nss 分支，DTS 比 ImmortalWrt 更全；已内置 kmod-nft-tproxy、kmod-nft-queue、
+        kmod-inet-diag、kmod-tun，并关闭 ath11k 无线相关包；具体详见 IPQ60XX.NoWiFi.config 和 General.config。
