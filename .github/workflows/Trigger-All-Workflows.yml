@@ -13,6 +13,11 @@ on:
         required: false
         type: boolean
         default: true
+      ipq60xx_nowifi_libwrt:
+        description: 运行 IPQ60XX-NoWiFi-LibWrt
+        required: false
+        type: boolean
+        default: false
       jdcloud_immortalwrt:
         description: 运行 JDCloud-ImmortalWrt
         required: false
@@ -49,6 +54,14 @@ jobs:
     IPQ60XX-LibWrt:
       if: ${{ github.event_name == 'schedule' || inputs.ipq60xx_libwrt }}
       uses: ./.github/workflows/IPQ60XX-LibWrt.yml
+      permissions:
+        contents: write
+        actions: write
+        
+    IPQ60XX-NoWiFi-LibWrt:
+      # 不跟随每周定时任务，只在手动勾选时运行
+      if: ${{ github.event_name != 'schedule' && inputs.ipq60xx_nowifi_libwrt }}
+      uses: ./.github/workflows/IPQ60XX-NoWiFi-LibWrt.yml
       permissions:
         contents: write
         actions: write
